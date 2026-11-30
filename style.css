@@ -354,13 +354,13 @@ mark {
     margin-bottom: 0;
 }
 
-.content-card a {
+.content-card a:not(.booking-button) {
     color: var(--accent-color);
     text-decoration-color: var(--accent-color);
     text-underline-offset: 0.15em;
 }
 
-.content-card a:hover {
+.content-card a:not(.booking-button):hover {
     color: var(--text-main);
 }
 
