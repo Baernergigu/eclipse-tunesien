@@ -92,11 +92,10 @@ main {
     margin: 3rem auto;
 }
 
-/* Zweispaltiges Layout: Inhalt links, Buchen-Button rechts */
+/* Layout: Inhalt in voller Breite, Buchen-Button schwebt im rechten Seitenrand */
 .page-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
 }
 
@@ -107,10 +106,32 @@ main {
 }
 
 .booking-rail {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
+    justify-self: end;
+    align-self: start;
     position: sticky;
     top: 1.5rem;
+    /* In den rechten Seitenrand verschieben, damit der Inhalt die volle Breite behält */
+    transform: translateX(calc(100% + 1.5rem));
+}
+
+/* Schmalere Fenster: Button als haftende Leiste oben rechts, Inhalt bleibt voll breit */
+@media (max-width: 1540px) {
+    .page-layout {
+        display: block;
+    }
+
+    .booking-rail {
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+        margin-bottom: 1.5rem;
+        padding: 0.75rem 0;
+        background-color: var(--primary-bg);
+        text-align: right;
+        transform: none;
+    }
 }
 
 .hero {
@@ -428,6 +449,10 @@ footer a:hover {
 
 .team-photo-stefan {
   object-position: center 20%;
+}
+
+.team-photo-barbara {
+  object-position: center 25%;
 }
 
 .team-card-content {
@@ -863,20 +888,7 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
-  .page-layout {
-    display: block;
-  }
-
-  /* Buchen-Button als haftende Leiste über dem Inhalt */
-  .booking-rail {
-    position: sticky;
-    top: 0;
-    z-index: 1100;
-    margin-bottom: 1.5rem;
-    padding: 0.75rem 0;
-    background-color: var(--primary-bg);
-  }
-
+  /* Buchen-Button auf Mobile in voller Breite */
   .booking-rail .booking-button {
     width: 100%;
     justify-content: center;
