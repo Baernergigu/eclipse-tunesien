@@ -1,11 +1,11 @@
 /* Modernes & Schlichtes Farb-Theme: Dunkelgrau, Weiß, Gelb */
 :root {
-    --primary-bg: #121212;       /* Sehr dunkles Grau (Hintergrund) */
-    --secondary-bg: #1e1e1e;     /* Etwas helleres Grau (Cards/Nav) */
-    --accent-color: #ffcc00;     /* Modernes, sattes Gelb */
-    --text-main: #ffffff;        /* Reinweiß für Haupttext */
-    --text-muted: #b0b0b0;       /* Hellgrau für Nebentext */
-    --border-color: #333333;     /* Dunkle Trennlinien */
+    --primary-bg: #121212;    /* Sehr dunkles Grau (Hintergrund) */
+    --secondary-bg: #1e1e1e;  /* Etwas helleres Grau (Cards/Nav) */
+    --accent-color: #ffcc00;  /* Modernes, sattes Gelb */
+    --text-main: #ffffff;     /* Reinweiß für Haupttext */
+    --text-muted: #b0b0b0;    /* Hellgrau für Nebentext */
+    --border-color: #333333;  /* Dunkle Trennlinien */
 }
 
 * {
@@ -134,6 +134,28 @@ main {
     }
 }
 
+/* Sonnenfinsternis-Banner auf der Startseite */
+.eclipse-banner {
+    width: 100%;
+    max-width: 760px;
+    height: 245px;
+    margin: -1.25rem auto 1rem;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.eclipse-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 62%, transparent 100%);
+}
+
 .hero {
     text-align: left; /* Schlichtere Ausrichtung */
     padding: 4rem 2rem;
@@ -173,52 +195,52 @@ main {
 }
 
 .project-eyebrow {
-  margin-bottom: 0.4rem;
-  color: var(--accent-color);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .project-overview h2 {
-  margin-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
 }
 
 .project-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .project-highlight {
-  padding: 1.25rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background-color: var(--primary-bg);
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--primary-bg);
 }
 
 .content-card .project-highlight h3 {
-  margin: 0 0 0.5rem;
-  color: var(--accent-color);
-  font-size: 1rem;
+    margin: 0 0 0.5rem;
+    color: var(--accent-color);
+    font-size: 1rem;
 }
 
 .project-highlight p {
-  margin-bottom: 0;
-  font-size: 0.92rem;
+    margin-bottom: 0;
+    font-size: 0.92rem;
 }
 
 .project-highlight strong {
-  color: var(--text-main);
+    color: var(--text-main);
 }
 
 .project-note {
-  margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
-  font-size: 0.9rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
 }
 
 .content-card {
@@ -399,6 +421,10 @@ footer a:hover {
     nav ul li {
         margin: 0 0.8rem;
     }
+    .eclipse-banner {
+        height: 180px;
+        margin: -0.5rem auto 0.75rem;
+    }
     .hero {
         text-align: center;
         padding: 3rem 1rem;
@@ -410,612 +436,612 @@ footer a:hover {
 
 /* Abstand zwischen aufeinanderfolgenden Content-Cards */
 .content-card + .content-card {
-  margin-top: 2rem;
+    margin-top: 2rem;
 }
 
 .content-card h3 {
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-main);
-  font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-main);
+    font-size: 1.25rem;
 }
 
 /* Team profiles on the about page */
 .team-intro {
-  max-width: 760px;
+    max-width: 760px;
 }
 
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
 }
 
 .team-card {
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background-color: var(--primary-bg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--primary-bg);
 }
 
 .team-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background-color: var(--secondary-bg);
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--secondary-bg);
 }
 
 .team-photo-stefan {
-  object-position: center 20%;
+    object-position: center 20%;
 }
 
 .team-photo-barbara {
-  object-position: center 25%;
+    object-position: center 25%;
 }
 
 .team-card-content {
-  padding: 1.25rem;
+    padding: 1.25rem;
 }
 
 .team-card-content .team-role {
-  margin-bottom: 0.4rem;
-  color: var(--accent-color);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .team-card-content h3 {
-  margin: 0 0 0.5rem;
-  color: var(--text-main);
-  font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+    color: var(--text-main);
+    font-size: 1.2rem;
 }
 
 .team-card-content p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 /* Flight details on the home page */
 .flight-section-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .flight-section-heading h2 {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 .flight-date,
 .flight-leg-label {
-  margin-bottom: 0.4rem;
-  color: var(--accent-color);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .booking-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 4px;
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .booking-button:hover {
-  background-color: transparent;
-  color: var(--accent-color);
+    background-color: transparent;
+    color: var(--accent-color);
 }
 
 .booking-button-status {
-  padding: 0.15rem 0.4rem;
-  border-radius: 3px;
-  background-color: var(--primary-bg);
-  color: var(--accent-color);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    background-color: var(--primary-bg);
+    color: var(--accent-color);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 .booking-button:hover .booking-button-status {
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
 }
 
 .booking-dialog {
-  width: min(32rem, calc(100% - 2rem));
-  margin: auto;
-  padding: 2rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 8px;
-  background-color: var(--secondary-bg);
-  color: var(--text-main);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    width: min(32rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 2rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    background-color: var(--secondary-bg);
+    color: var(--text-main);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .booking-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.72);
+    background-color: rgba(0, 0, 0, 0.72);
 }
 
 .booking-dialog h2 {
-  margin-bottom: 0.75rem;
-  color: var(--accent-color);
-  font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent-color);
+    font-size: 1.4rem;
 }
 
 .booking-dialog p {
-  margin-bottom: 1.5rem;
-  color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
 }
 
 .booking-dialog form {
-  text-align: right;
+    text-align: right;
 }
 
 .booking-button:focus-visible,
 .flight-info a:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 3px;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
 /* Kontaktformular */
 .contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
 }
 
 .contact-form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
 }
 
 .contact-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 .contact-field label {
-  color: var(--text-main);
-  font-size: 0.9rem;
-  font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .contact-field input,
 .contact-field textarea {
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background-color: var(--primary-bg);
-  color: var(--text-main);
-  font: inherit;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--primary-bg);
+    color: var(--text-main);
+    font: inherit;
 }
 
 .contact-field input:focus-visible,
 .contact-field textarea:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 1px;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
 }
 
 .contact-field textarea {
-  resize: vertical;
+    resize: vertical;
 }
 
 .contact-hint {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 .contact-hint a {
-  color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .contact-form .booking-button {
-  align-self: flex-start;
+    align-self: flex-start;
 }
 
 .flight-routes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .flight-leg,
 .flight-info {
-  padding: 1.25rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background-color: var(--primary-bg);
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--primary-bg);
 }
 
 .flight-leg-label {
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
 
 .flight-route {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 
 .flight-route > div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .flight-route .flight-destination {
-  text-align: right;
+    text-align: right;
 }
 
 .flight-time {
-  color: var(--text-main);
-  font-size: 1.5rem;
-  font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
 .flight-airport {
-  color: var(--text-main);
-  font-weight: 600;
+    color: var(--text-main);
+    font-weight: 600;
 }
 
 .flight-action,
 .flight-time-note {
-  color: var(--text-muted);
-  font-size: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }
 
 .flight-arrow {
-  color: var(--accent-color);
-  font-size: 1.4rem;
+    color: var(--accent-color);
+    font-size: 1.4rem;
 }
 
 .flight-time-note {
-  margin: 0.75rem 0 1.5rem;
-  text-align: right;
+    margin: 0.75rem 0 1.5rem;
+    text-align: right;
 }
 
 .flight-info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .flight-info h3 {
-  margin: 0 0 0.5rem;
-  color: var(--accent-color);
-  font-size: 1rem;
+    margin: 0 0 0.5rem;
+    color: var(--accent-color);
+    font-size: 1rem;
 }
 
 .flight-info p {
-  margin-bottom: 0.5rem;
-  font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
 }
 
 .flight-info p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 .flight-info a {
-  color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .flight-note {
-  margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
-  font-size: 0.9rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
 }
 
 /* Interaktive Finsternis-Karte */
 #eclipse-map {
-  height: 460px;
-  width: 100%;
-  border-radius: 6px;
-  border: 1px solid var(--border-color);
-  margin-top: 1rem;
-  z-index: 1;
+    height: 460px;
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+    z-index: 1;
 }
 
 .map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 0.85rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
 
 .legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .legend-swatch {
-  display: inline-block;
-  width: 18px;
-  height: 12px;
+    display: inline-block;
+    width: 18px;
+    height: 12px;
 }
 
 .swatch-zone {
-  background-color: rgba(255, 204, 0, 0.2);
-  border: 1px solid var(--accent-color);
+    background-color: rgba(255, 204, 0, 0.2);
+    border: 1px solid var(--accent-color);
 }
 
 .swatch-center {
-  height: 0;
-  border-top: 2px dashed var(--accent-color);
+    height: 0;
+    border-top: 2px dashed var(--accent-color);
 }
 
 .swatch-pin {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--accent-color);
-  box-shadow: 0 0 8px var(--accent-color);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 8px var(--accent-color);
 }
 
 .swatch-limit {
-  height: 0;
-  border-top: 2px solid var(--accent-color);
-  opacity: 0.85;
+    height: 0;
+    border-top: 2px solid var(--accent-color);
+    opacity: 0.85;
 }
 
 /* Sfax Pin auf der Karte */
 .sfax-pin {
-  width: 16px;
-  height: 16px;
-  background-color: var(--accent-color);
-  border: 2px solid #121212;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.35), 0 0 14px rgba(255, 204, 0, 0.9);
+    width: 16px;
+    height: 16px;
+    background-color: var(--accent-color);
+    border: 2px solid #121212;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.35), 0 0 14px rgba(255, 204, 0, 0.9);
 }
 
 /* Dark-Theme für Leaflet Popups */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background-color: var(--secondary-bg);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    background-color: var(--secondary-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .leaflet-container a.leaflet-popup-close-button {
-  color: var(--text-muted);
+    color: var(--text-muted);
 }
 
 .leaflet-container a.leaflet-popup-close-button:hover {
-  color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .eclipse-popup h4 {
-  margin: 0 0 0.25rem;
-  color: var(--accent-color);
-  font-size: 1rem;
+    margin: 0 0 0.25rem;
+    color: var(--accent-color);
+    font-size: 1rem;
 }
 
 .eclipse-popup p {
-  margin: 0 0 0.5rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
 }
 
 .eclipse-popup .popup-duration {
-  color: var(--text-main);
+    color: var(--text-main);
 }
 
 .popup-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.8rem;
-  margin-top: 0.4rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
 }
 
 .popup-table th,
 .popup-table td {
-  padding: 0.3rem 0.4rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
+    padding: 0.3rem 0.4rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .popup-table th {
-  color: var(--text-muted);
-  font-weight: 600;
+    color: var(--text-muted);
+    font-weight: 600;
 }
 
 .popup-table .popup-hi td {
-  color: var(--accent-color);
-  font-weight: 600;
+    color: var(--accent-color);
+    font-weight: 600;
 }
 
 /* Eckdaten-Tabelle unterhalb der Karte */
 .timezone-note {
-  font-size: 0.92rem;
-  margin-bottom: 1rem;
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
 }
 
 .table-wrapper {
-  overflow-x: auto;
+    overflow-x: auto;
 }
 
 .eclipse-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
 }
 
 .eclipse-table th,
 .eclipse-table td {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .eclipse-table th {
-  background-color: var(--primary-bg);
-  color: var(--text-main);
-  font-weight: 600;
+    background-color: var(--primary-bg);
+    color: var(--text-main);
+    font-weight: 600;
 }
 
 .eclipse-table td {
-  color: var(--text-muted);
+    color: var(--text-muted);
 }
 
 .eclipse-table tr.highlight-row td {
-  color: var(--accent-color);
-  background-color: rgba(255, 204, 0, 0.06);
+    color: var(--accent-color);
+    background-color: rgba(255, 204, 0, 0.06);
 }
 
 @media (max-width: 768px) {
-  /* Buchen-Button auf Mobile in voller Breite */
-  .booking-rail .booking-button {
-    width: 100%;
-    justify-content: center;
-  }
+    /* Buchen-Button auf Mobile in voller Breite */
+    .booking-rail .booking-button {
+        width: 100%;
+        justify-content: center;
+    }
 
-  .project-highlights {
-    grid-template-columns: 1fr;
-  }
+    .project-highlights {
+        grid-template-columns: 1fr;
+    }
 
-  .partner-section .partner-content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-  }
+    .partner-section .partner-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
 
-  .partner-section .partner-logo-link {
-    align-self: center;
-  }
+    .partner-section .partner-logo-link {
+        align-self: center;
+    }
 
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-  .flight-section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+    .flight-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-  .flight-routes,
-  .flight-info-grid {
-    grid-template-columns: 1fr;
-  }
+    .flight-routes,
+    .flight-info-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .contact-form-row {
-    grid-template-columns: 1fr;
-  }
+    .contact-form-row {
+        grid-template-columns: 1fr;
+    }
 
-  .flight-time-note {
-    text-align: left;
-  }
+    .flight-time-note {
+        text-align: left;
+    }
 
-  #eclipse-map {
-    height: 360px;
-  }
+    #eclipse-map {
+        height: 360px;
+    }
 
-  .eclipse-table th,
-  .eclipse-table td {
-    padding: 0.6rem 0.65rem;
-    font-size: 0.85rem;
-  }
+    .eclipse-table th,
+    .eclipse-table td {
+        padding: 0.6rem 0.65rem;
+        font-size: 0.85rem;
+    }
 }
 
 @media (max-width: 520px) {
-  .team-grid {
-    grid-template-columns: 1fr;
-  }
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .swatch-partial {
-  background-color: rgba(255, 204, 0, 0.06);
-  border: 1px dashed #888888;
+    background-color: rgba(255, 204, 0, 0.06);
+    border: 1px dashed #888888;
 }
 
 .map-view-controls {
-  display: flex;
-  gap: 0.4rem;
+    display: flex;
+    gap: 0.4rem;
 }
 
 .map-view-btn {
-  padding: 0.4rem 0.7rem;
-  background-color: var(--secondary-bg);
-  color: var(--accent-color);
-  border: 1px solid var(--accent-color);
-  border-radius: 4px;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  transition: background-color 0.2s ease, color 0.2s ease;
+    padding: 0.4rem 0.7rem;
+    background-color: var(--secondary-bg);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .map-view-btn:hover {
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
 }
 
 /* Vollbild-Darstellung für die Karte */
 #eclipse-map:fullscreen,
 #eclipse-map:-webkit-full-screen,
 #eclipse-map.is-fullscreen {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  z-index: 9999;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    z-index: 9999;
 }
 
 /* Hinweis-Overlay bei Scrollen ohne Ctrl */
 .map-scroll-hint {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  background-color: rgba(18, 18, 18, 0.72);
-  color: var(--text-main);
-  font-size: 1rem;
-  font-weight: 600;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  z-index: 800;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(18, 18, 18, 0.72);
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 800;
 }
 
 .map-scroll-hint.is-visible {
-  opacity: 1;
+    opacity: 1;
 }
 
 /* Umbruch der Karten-Buttons auf schmalen Displays */
 .map-view-controls {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: calc(100vw - 70px);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100vw - 70px);
 }
