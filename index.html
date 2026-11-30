@@ -27,10 +27,11 @@
     <main>
         <div class="page-layout">
         <aside class="booking-rail">
-            <button class="booking-button" id="booking-button" type="button" aria-haspopup="dialog"
-                aria-controls="booking-notice">
-                Jetzt Buchen <span class="booking-button-status">In Kürze</span>
-            </button>
+            <a class="booking-button" id="booking-button"
+                href="https://business.globetrotter.ch/sonnenfinsternis-reiseanmeldung" target="_blank"
+                rel="noopener">
+                Jetzt Buchen
+            </a>
         </aside>
         <div class="page-content">
         <section class="hero">
@@ -101,9 +102,11 @@
                     <p class="flight-date">Montag, 2. August 2027</p>
                     <h2 id="flight-details-heading">Flug nach Sfax</h2>
                 </div>
-                <button class="booking-button" type="button" aria-haspopup="dialog" aria-controls="booking-notice">
-                    Jetzt Buchen <span class="booking-button-status">In Kürze</span>
-                </button>
+                <a class="booking-button"
+                    href="https://business.globetrotter.ch/sonnenfinsternis-reiseanmeldung" target="_blank"
+                    rel="noopener">
+                    Jetzt Buchen
+                </a>
             </div>
 
             <div class="flight-routes">
@@ -251,15 +254,6 @@
         </div>
         </div>
     </main>
-
-    <dialog class="booking-dialog" id="booking-notice" aria-labelledby="booking-notice-title">
-        <h2 id="booking-notice-title">Buchung noch nicht möglich</h2>
-        <p>Die Buchung wird in den nächsten Tagen freigeschaltet. Schau bald wieder vorbei – hier geht es dann
-            direkt zur Buchung.</p>
-        <form method="dialog">
-            <button class="booking-button" type="submit">Alles klar</button>
-        </form>
-    </dialog>
 
     <footer>
         <p>&copy; 2026 Eclipse Tunesien. Alle Rechte vorbehalten. |
@@ -604,13 +598,7 @@
             .bindPopup(popupContent, { maxWidth: 320 })
             .openPopup();
     </script>
-    <script>
-        document.querySelectorAll('[aria-controls="booking-notice"]').forEach((button) => {
-            button.addEventListener('click', () => {
-                document.getElementById('booking-notice').showModal();
-            });
-        });
-    </script>
+
 </body>
 
 </html>
