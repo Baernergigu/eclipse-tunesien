@@ -92,6 +92,27 @@ main {
     margin: 3rem auto;
 }
 
+/* Zweispaltiges Layout: Inhalt links, Buchen-Button rechts */
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: start;
+}
+
+.page-content {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.booking-rail {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 1.5rem;
+}
+
 .hero {
     text-align: left; /* Schlichtere Ausrichtung */
     padding: 4rem 2rem;
@@ -194,6 +215,25 @@ main {
     margin: 0 auto 1.5rem;
 }
 
+/* Partner-Block auf der Startseite */
+.partner-section .partner-content {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.partner-section .partner-text p:last-child {
+    margin-bottom: 0;
+}
+
+.partner-section .partner-logo-link {
+    flex-shrink: 0;
+}
+
+.partner-section .partner-logo {
+    margin: 0;
+}
+
 h1, h2, h3 {
     margin-bottom: 1.5rem;
     color: var(--text-main);
@@ -293,17 +333,18 @@ mark {
     margin-bottom: 0;
 }
 
-.faq-item a {
+.content-card a {
     color: var(--accent-color);
     text-decoration-color: var(--accent-color);
     text-underline-offset: 0.15em;
 }
 
-.faq-item a:hover {
+.content-card a:hover {
     color: var(--text-main);
 }
 
-.faq-item a:focus-visible {
+.content-card a:focus-visible,
+footer a:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
 }
@@ -315,6 +356,15 @@ footer {
     font-size: 0.85rem;
     color: var(--text-muted);
     border-top: 1px solid var(--border-color);
+}
+
+footer a {
+    color: var(--accent-color);
+    text-underline-offset: 0.15em;
+}
+
+footer a:hover {
+    color: var(--text-main);
 }
 
 /* Responsive Design */
@@ -496,6 +546,66 @@ footer {
 .flight-info a:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
+}
+
+/* Kontaktformular */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-field label {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-field input,
+.contact-field textarea {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  font: inherit;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+.contact-field textarea {
+  resize: vertical;
+}
+
+.contact-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.contact-hint a {
+  color: var(--accent-color);
+}
+
+.contact-form .booking-button {
+  align-self: flex-start;
 }
 
 .flight-routes {
@@ -753,8 +863,37 @@ footer {
 }
 
 @media (max-width: 768px) {
+  .page-layout {
+    display: block;
+  }
+
+  /* Buchen-Button als haftende Leiste über dem Inhalt */
+  .booking-rail {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 0;
+    background-color: var(--primary-bg);
+  }
+
+  .booking-rail .booking-button {
+    width: 100%;
+    justify-content: center;
+  }
+
   .project-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .partner-section .partner-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .partner-section .partner-logo-link {
+    align-self: center;
   }
 
   .team-grid {
@@ -768,6 +907,10 @@ footer {
 
   .flight-routes,
   .flight-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-row {
     grid-template-columns: 1fr;
   }
 

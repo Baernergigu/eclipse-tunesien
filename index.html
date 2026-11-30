@@ -19,20 +19,31 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ueber-uns.html">Über uns</a></li>
                 <li><a href="faq.html">FAQ</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <div class="page-layout">
+        <aside class="booking-rail">
+            <button class="booking-button" id="booking-button" type="button" aria-haspopup="dialog"
+                aria-controls="booking-notice">
+                Jetzt Buchen <span class="booking-button-status">In Kürze</span>
+            </button>
+        </aside>
+        <div class="page-content">
         <section class="hero">
-            <h1>Willkommen bei Eclipse Tunesien</h1>
-            <p><strong>Ein aussergewöhnlicher Tagesausflug zu einem einmaligen Naturschauspiel.</strong></p>
+            <h1>Tagesausflug zu einem aussergewöhnlichen Naturschauspiel</h1>
+            <p>Die Totalität der Sonnenfinsternis ist ein einmaliges Erlebnis. Sie findet jeweils nur in einem dünnen
+                Band auf der Erdoberflächte statt.
+                Entweder hat man Glück und lebt in diesem Band oder man muss hinreisen.</p>
             <p>Als einige von uns 2026 in Spanien waren, um die Sonnenfinsternis zu beobachten, entstand eine zunächst
                 etwas verrückte Idee: Könnten wir am 2. August 2027 für einen Tag nach Tunesien fliegen, um die
                 Sonnenfinsternis zu erleben?</p>
             <p>Die Antwort lautet: Ja! Wir organisieren diese Reise nach Sfax und freuen uns, das besondere Ereignis mit
                 allen Interessierten zu teilen.</p>
-            <p class="welcome-goal">Unser gemeinsames Ziel: <strong>die längste totale Sonnenfinsternis dieses
+            <p class="welcome-goal">Unser gemeinsames Ziel: <strong>eine der längsten totale Sonnenfinsternis dieses
                     Jahrhunderts gemeinsam zu erleben.</strong></p>
             <p class="notice"><strong>Hinweis:</strong> Diese Webseite ist die erste Anlaufstelle für Informationen und
                 Fragen zur Reise. Sie wird laufend aktualisiert, sobald neue Informationen vorliegen.</p>
@@ -42,14 +53,15 @@
             <p class="project-eyebrow">Ein gemeinsamer Tagesausflug</p>
             <h2 id="project-overview-heading">Unser Vorhaben</h2>
             <p>Am 2. August 2027 reisen wir gemeinsam von Zürich nach Sfax, um die totale Sonnenfinsternis in Tunesien
-                möglichst nahe an der Zentrallinie zu beobachten. Ein Charterflug, organisierte Transfers und das
-                Arrangement vor Ort machen daraus eine Tagesreise; die Rückkehr nach Zürich ist noch am selben Tag
-                geplant.</p>
+                möglichst nahe an der Zentrallinie zu beobachten, und am gleichen Tag wieder zurückzukehren. Die
+                kürzeseste Reise zur längsten Finsternis: Ein
+                exklusiver Charterflug und organisiertes Programm am Beobachtungsplatz machen die Finsternis zu einem
+                unkomplizierten Erlebnis. Unser Vorteil: für unsere Reise sind keine überteuerten Hotels nötig.</p>
 
             <div class="project-highlights">
                 <article class="project-highlight">
-                    <h3>Gemeinsam unterwegs</h3>
-                    <p>Wir reisen als Gruppe im Charterflug nach Sfax und am selben Tag wieder zurück.</p>
+                    <h3>Exklusiver Charterflug</h3>
+                    <p>Wir reisen als Gruppe im exklusiven Charterflug nach Sfax und am selben Tag wieder zurück.</p>
                 </article>
                 <article class="project-highlight">
                     <h3>Vor Ort organisiert</h3>
@@ -62,12 +74,25 @@
                             Totalität</strong>. Der genaue Beobachtungsort steht noch nicht fest.</p>
                 </article>
             </div>
+        </section>
 
-            <p class="project-note">Die Flugzeiten sind provisorisch. Auch bei sorgfältiger Planung können
-                unvorhergesehene Probleme während des Flugs oder vor Ort dazu führen, dass wir Sfax oder den geplanten
-                Beobachtungsort nicht erreichen. Ob wir die Finsternis sehen, hängt ausserdem vom Wetter und den
-                Bedingungen am endgültigen Beobachtungsort ab. Eine Garantie gibt es nicht, und berechtigt auch nicht zu
-                Ansprüchen.</p>
+        <section class="content-card partner-section" aria-labelledby="partner-heading">
+            <div class="partner-content">
+                <div class="partner-text">
+                    <p class="project-eyebrow">Unser Reisepartner</p>
+                    <h2 id="partner-heading">Organisiert mit Globetrotter</h2>
+                    <p>Für die Organisation der Reise arbeiten wir mit <strong>Globetrotter Business</strong> zusammen.
+                        Der Schweizer Reisespezialist kümmert sich um den Charterflug, das Arrangement vor Ort sowie
+                        die Abwicklung von Buchung und Bezahlung – damit wir uns ganz auf die Sonnenfinsternis
+                        konzentrieren können.</p>
+                </div>
+                <a class="partner-logo-link" href="https://www.globetrotter.ch/" target="_blank" rel="noopener"
+                    aria-label="Zur Website von Globetrotter">
+                    <img class="partner-logo"
+                        src="https://www.globetrotter.ch/media/bualqkdp/globetrotter-sw-transp-neg.png"
+                        alt="Globetrotter Business">
+                </a>
+            </div>
         </section>
 
         <section class="content-card flight-details" aria-labelledby="flight-details-heading">
@@ -76,9 +101,8 @@
                     <p class="flight-date">Montag, 2. August 2027</p>
                     <h2 id="flight-details-heading">Flug nach Sfax</h2>
                 </div>
-                <button class="booking-button" id="booking-button" type="button" aria-haspopup="dialog"
-                    aria-controls="booking-notice">
-                    Buchen <span class="booking-button-status">In Kürze</span>
+                <button class="booking-button" type="button" aria-haspopup="dialog" aria-controls="booking-notice">
+                    Jetzt Buchen <span class="booking-button-status">In Kürze</span>
                 </button>
             </div>
 
@@ -133,13 +157,19 @@
                 </article>
                 <article class="flight-info">
                     <h3>Arrangement</h3>
-                    <p><strong>CHF 750.– pro Person</strong></p>
-                    <p>Eine Hotelübernachtung für die Nacht vor dem Abflug kann optional dazugebucht werden.</p>
+                    <p><strong>CHF 750.– pro Person inkl. Verpflegung</strong></p>
+                    <p>Eine Hotelübernachtung für die Nacht vor dem Abflug in Zürich kann optional dazugebucht werden.
+                    </p>
                 </article>
             </div>
 
-            <p class="flight-note">Die Flugzeiten sind provisorisch und nicht garantiert. Änderungen sind möglich;
-                aktuelle Informationen und Treffpunkte teilen wir rechtzeitig mit.</p>
+            <p class="flight-note">Die Flugzeiten sind provisorisch und werden rechtzeitig bekannt gegeben. Auch bei
+                sorgfältiger Planung
+                können
+                unvorhergesehene Probleme während des Flugs oder vor Ort dazu führen, dass wir Sfax oder den geplanten
+                Beobachtungsort nicht erreichen. Ob wir die Finsternis sehen, hängt ausserdem vom Wetter und den
+                Bedingungen am endgültigen Beobachtungsort ab. Eine Garantie gibt es nicht, und berechtigt auch nicht zu
+                Ansprüchen.</p>
         </section>
 
         <section class="content-card" id="finsternis-karte">
@@ -218,6 +248,8 @@
                 </table>
             </div>
         </section>
+        </div>
+        </div>
     </main>
 
     <dialog class="booking-dialog" id="booking-notice" aria-labelledby="booking-notice-title">
@@ -230,7 +262,9 @@
     </dialog>
 
     <footer>
-        <p>&copy; 2026 Eclipse Tunesien. Alle Rechte vorbehalten.</p>
+        <p>&copy; 2026 Eclipse Tunesien. Alle Rechte vorbehalten. |
+            <a href="impressum.html">Impressum</a>
+        </p>
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -571,8 +605,10 @@
             .openPopup();
     </script>
     <script>
-        document.getElementById('booking-button').addEventListener('click', () => {
-            document.getElementById('booking-notice').showModal();
+        document.querySelectorAll('[aria-controls="booking-notice"]').forEach((button) => {
+            button.addEventListener('click', () => {
+                document.getElementById('booking-notice').showModal();
+            });
         });
     </script>
 </body>
