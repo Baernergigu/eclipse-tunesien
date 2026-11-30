@@ -69,32 +69,19 @@ nav ul li a:hover {
     color: var(--accent-color);
 }
 
-.nav-coming-soon {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-.nav-status {
-    display: inline-block;
-    margin-left: 0.25rem;
-    padding: 0.1rem 0.35rem;
-    border: 1px solid var(--accent-color);
-    border-radius: 999px;
+.faq-reference {
     color: var(--accent-color);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    vertical-align: middle;
-}
-
-.coming-soon-reference {
-    color: var(--accent-color);
-    text-decoration: underline dotted;
+    text-decoration-color: var(--accent-color);
     text-underline-offset: 0.15em;
+}
+
+.faq-reference:hover {
+    color: var(--text-main);
+}
+
+.faq-reference:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 /* Main Content */
@@ -199,6 +186,14 @@ main {
     border: 1px solid var(--border-color);
 }
 
+.partner-logo {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1.5rem;
+}
+
 h1, h2, h3 {
     margin-bottom: 1.5rem;
     color: var(--text-main);
@@ -213,6 +208,12 @@ p {
     margin-bottom: 1.2rem;
     font-size: 1rem;
     color: var(--text-muted);
+}
+
+mark {
+    color: var(--accent-color);
+    background: none;
+    font-weight: 700;
 }
 
 /* FAQ Styles */
@@ -290,6 +291,21 @@ p {
 .faq-item p {
     margin-top: 0.75rem;
     margin-bottom: 0;
+}
+
+.faq-item a {
+    color: var(--accent-color);
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 0.15em;
+}
+
+.faq-item a:hover {
+    color: var(--text-main);
+}
+
+.faq-item a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 /* Footer */
