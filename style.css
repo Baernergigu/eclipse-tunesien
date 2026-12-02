@@ -157,7 +157,11 @@ main {
 }
 
 .hero {
-    text-align: left; /* Schlichtere Ausrichtung */
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    align-items: start;
+    gap: 2rem;
+    text-align: left;
     padding: 4rem 2rem;
     background-color: var(--secondary-bg);
     border-radius: 8px;
@@ -165,7 +169,22 @@ main {
     border: 1px solid var(--border-color);
 }
 
+.hero-photo {
+    width: 100%;
+    max-width: 330px;
+    justify-self: end;
+    margin: 0;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 .hero h1 {
+    grid-column: 1 / -1;
     font-size: 2.2rem;
     margin-bottom: 1rem;
     color: var(--accent-color);
@@ -177,7 +196,8 @@ main {
 }
 
 .hero .notice {
-    margin: 1.5rem 0 0;
+    grid-column: 1 / -1;
+    margin: 0;
     padding: 1rem 1.25rem;
     border-left: 4px solid var(--accent-color);
     background-color: rgba(255, 204, 0, 0.08);
@@ -185,7 +205,8 @@ main {
 }
 
 .hero .welcome-goal {
-    margin: 1.5rem 0 0;
+    grid-column: 1 / -1;
+    margin: 0;
     color: var(--text-muted);
     font-size: 1rem;
 }
@@ -426,6 +447,7 @@ footer a:hover {
         margin: -0.5rem auto 0.75rem;
     }
     .hero {
+        grid-template-columns: 1fr;
         text-align: center;
         padding: 3rem 1rem;
     }
