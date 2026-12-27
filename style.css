@@ -73,6 +73,29 @@ nav ul li a:hover {
     color: var(--accent-color);
 }
 
+nav ul li a:focus-visible,
+.map-view-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Sprunglink: nur bei Tastaturfokus sichtbar */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 10000;
+    padding: 0.5rem 1rem;
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 0.5rem;
+}
+
 .faq-reference {
     color: var(--accent-color);
     text-decoration-color: var(--accent-color);
