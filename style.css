@@ -1037,6 +1037,17 @@ footer a:hover {
     opacity: 1;
 }
 
+/* Hinweis bei Ladefehler der Finsternis-Layer */
+.map-error {
+    margin: 0.75rem 0 0;
+    padding: 0.65rem 0.9rem;
+    border-left: 3px solid var(--accent-color);
+    border-radius: 4px;
+    background-color: var(--primary-bg);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 /* Umbruch der Karten-Buttons auf schmalen Displays */
 .map-view-controls {
     flex-wrap: wrap;
