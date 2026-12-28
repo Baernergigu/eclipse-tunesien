@@ -6,7 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <title>Eclipse Tunesien | Home</title>
+    <title>Sonnenfinsternis 2027 in Tunesien | Eclipse Tunesien 2027</title>
+    <meta name="description" content="Tagesausflug von Zürich nach Sfax zur totalen Sonnenfinsternis am 2. August 2027: Flugzeiten, Finsternispfad und Kontaktzeiten.">
+    <meta property="og:title" content="Sonnenfinsternis 2027 in Tunesien | Eclipse Tunesien 2027">
+    <meta property="og:description" content="Tagesausflug von Zürich nach Sfax zur totalen Sonnenfinsternis am 2. August 2027: Flugzeiten, Finsternispfad und Kontaktzeiten.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eclipse-tunesien.ch/">
+    <meta property="og:image" content="https://eclipse-tunesien.ch/assets/SoFi2026.jpg">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://eclipse-tunesien.ch/">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="style.css">
@@ -217,6 +226,7 @@
                     <div id="eclipse-map" role="region"
                         aria-label="Interaktive Karte des Finsternispfads vom 2. August 2027">
                     </div>
+                    <p class="map-error" id="map-error" role="status" hidden></p>
 
                     <div class="map-legend" aria-label="Kartenlegende">
                         <span class="legend-item"><span class="legend-swatch swatch-zone"></span> Totalitätszone
@@ -294,7 +304,8 @@
 
     <footer>
         <p>&copy; 2026 Eclipse Tunesien. Alle Rechte vorbehalten. |
-            <a href="impressum.html">Impressum</a>
+            <a href="impressum.html">Impressum</a> |
+            <a href="impressum.html#datenschutz">Datenschutz</a>
         </p>
     </footer>
 
@@ -303,6 +314,7 @@
     <script>
         const sfaxCoords = [34.74062, 10.76030];
         const mapElement = document.getElementById('eclipse-map');
+        const mapErrorElement = document.getElementById('map-error');
 
         // Pfade zu euren beiden hochauflösenden GeoJSON-Dateien
         const geojsonFiles = [
@@ -555,6 +567,22 @@
             };
         }
 
+        // Nur die Kern- und Halbschatten-Layer aus den GeoJSON-Dateien darstellen
+        const allowedEclipseFeatures = new Set([
+            'umbra',
+            'northern limit',
+            'central line',
+            'southern limit',
+            'penumbra northern limit',
+            'penumbra southern limit'
+        ]);
+
+        function isAllowedEclipseFeature(feature) {
+            const rawName = feature && feature.properties && feature.properties.name;
+            if (typeof rawName !== 'string') return false;
+            return allowedEclipseFeatures.has(rawName.trim().toLowerCase());
+        }
+
         // Beide GeoJSON-Dateien laden und auf der Karte darstellen
         Promise.allSettled(
             geojsonFiles.map((url) =>
@@ -564,13 +592,17 @@
                 })
             )
         ).then((results) => {
+            let hasLoadError = false;
+
             results.forEach((result) => {
                 if (result.status !== 'fulfilled') {
+                    hasLoadError = true;
                     console.warn('Finsternispfad-Layer konnte nicht geladen werden:', result.reason);
                     return;
                 }
 
                 L.geoJSON(result.value, {
+                    filter: isAllowedEclipseFeature,
                     style: styleEclipseFeature,
                     pointToLayer: (feature, latlng) => {
                         return L.circleMarker(latlng, {
@@ -599,6 +631,11 @@
                     }
                 }).addTo(map);
             });
+
+            if (hasLoadError && mapErrorElement) {
+                mapErrorElement.textContent = 'Finsternispfad konnte nicht geladen werden.';
+                mapErrorElement.hidden = false;
+            }
         });
 
         // Eigener SVG/CSS-Pin für Sfax
