@@ -28,7 +28,7 @@
 
     <main id="main-content">
         <div class="eclipse-banner" aria-hidden="true">
-            <img src="assets/SoFi2026.jpg" alt="">
+            <img src="assets/SoFi2026.jpg" alt="" width="1600" height="1026">
         </div>
 
         <div class="page-layout">
@@ -58,7 +58,8 @@
                     </div>
                     <figure class="hero-photo">
                         <img src="assets/Gruppenbild.jpg"
-                            alt="Die Gruppe beobachtet gemeinsam die Sonnenfinsternis in Spanien">
+                            alt="Die Gruppe beobachtet gemeinsam die Sonnenfinsternis in Spanien"
+                            width="800" height="600">
                     </figure>
                     <p class="welcome-goal">Unser gemeinsames Ziel: <strong>eine der längsten totale Sonnenfinsternis
                             dieses
@@ -584,12 +585,17 @@
                         const rawName = feature.properties && feature.properties.name;
                         if (!rawName) return;
                         const meta = getFeatureMeta(rawName);
-                        layer.bindPopup(`
-                            <div class="eclipse-popup">
-                                <h4>${meta.title}</h4>
-                                ${meta.description ? `<p>${meta.description}</p>` : ''}
-                            </div>
-                        `);
+                        const popup = document.createElement('div');
+                        popup.className = 'eclipse-popup';
+                        const heading = document.createElement('h4');
+                        heading.textContent = meta.title;
+                        popup.appendChild(heading);
+                        if (meta.description) {
+                            const description = document.createElement('p');
+                            description.textContent = meta.description;
+                            popup.appendChild(description);
+                        }
+                        layer.bindPopup(popup);
                     }
                 }).addTo(map);
             });

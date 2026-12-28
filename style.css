@@ -284,13 +284,6 @@ main {
     color: var(--text-main);
 }
 
-.project-note {
-    margin: 1.25rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
-    font-size: 0.9rem;
-}
-
 .content-card {
     background-color: var(--secondary-bg);
     padding: 2.5rem;
@@ -517,6 +510,7 @@ footer a:hover {
 .team-photo {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     background-color: var(--secondary-bg);
@@ -595,51 +589,6 @@ footer a:hover {
 .booking-button:hover {
     background-color: transparent;
     color: var(--accent-color);
-}
-
-.booking-button-status {
-    padding: 0.15rem 0.4rem;
-    border-radius: 3px;
-    background-color: var(--primary-bg);
-    color: var(--accent-color);
-    font-size: 0.72rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-}
-
-.booking-button:hover .booking-button-status {
-    background-color: var(--accent-color);
-    color: var(--primary-bg);
-}
-
-.booking-dialog {
-    width: min(32rem, calc(100% - 2rem));
-    margin: auto;
-    padding: 2rem;
-    border: 1px solid var(--accent-color);
-    border-radius: 8px;
-    background-color: var(--secondary-bg);
-    color: var(--text-main);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-}
-
-.booking-dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.72);
-}
-
-.booking-dialog h2 {
-    margin-bottom: 0.75rem;
-    color: var(--accent-color);
-    font-size: 1.4rem;
-}
-
-.booking-dialog p {
-    margin-bottom: 1.5rem;
-    color: var(--text-muted);
-}
-
-.booking-dialog form {
-    text-align: right;
 }
 
 .booking-button:focus-visible,
