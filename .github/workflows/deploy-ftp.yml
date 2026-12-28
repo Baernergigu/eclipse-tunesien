@@ -19,11 +19,27 @@ jobs:
       group: deploy-ftp-test
       cancel-in-progress: false
     steps:
+      - name: Zielordner und Protokoll pruefen
+        env:
+          FTP_DIR: ${{ vars.FTP_TEST_DIR }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL }}
+        run: |
+          set -euo pipefail
+          dir="$(printf '%s' "${FTP_DIR:-}" | tr -d '[:space:]')"
+          if [[ -z "$dir" || "$dir" == "/" || "$dir" == "." || "$dir" == *..* ]]; then
+            echo "ERROR: FTP_TEST_DIR ist leer oder zeigt auf das FTP-Wurzelverzeichnis." >&2
+            exit 1
+          fi
+          if [[ "${FTP_PROTOCOL:-}" != "ftps" ]]; then
+            echo "ERROR: FTP_PROTOCOL muss ftps sein (verschluesselte Uebertragung)." >&2
+            exit 1
+          fi
+
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Upload website to test
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ vars.FTP_SERVER }}
           username: ${{ vars.FTP_USERNAME }}
@@ -47,11 +63,27 @@ jobs:
       cancel-in-progress: false
     environment: production
     steps:
+      - name: Zielordner und Protokoll pruefen
+        env:
+          FTP_DIR: ${{ vars.FTP_PROD_DIR }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL }}
+        run: |
+          set -euo pipefail
+          dir="$(printf '%s' "${FTP_DIR:-}" | tr -d '[:space:]')"
+          if [[ -z "$dir" || "$dir" == "/" || "$dir" == "." || "$dir" == *..* ]]; then
+            echo "ERROR: FTP_PROD_DIR ist leer oder zeigt auf das FTP-Wurzelverzeichnis." >&2
+            exit 1
+          fi
+          if [[ "${FTP_PROTOCOL:-}" != "ftps" ]]; then
+            echo "ERROR: FTP_PROTOCOL muss ftps sein (verschluesselte Uebertragung)." >&2
+            exit 1
+          fi
+
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Upload website to production
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ vars.FTP_SERVER }}
           username: ${{ vars.FTP_USERNAME }}
